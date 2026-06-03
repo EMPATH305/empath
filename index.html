@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EMPATH — Every Moment As Truth Heals</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Serif+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#0D1B2A; --bg2:#1B2A4A;
+  --white:#F7F4EF; --fog:#C9C5BC; --muted:#7B8FA1;
+  --gold:#C9A84C; --amber:#E8A87C; --dawn:#F2E8D9;
+  --e:#7B8FA1; --m:#A8B8C8; --p:#C9A84C;
+  --a:#7A9E9F; --t:#E8A87C; --h:#F2E8D9;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--fog);
+  font-family:'Noto Sans TC',sans-serif;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%,rgba(247,244,239,.15) 0%,transparent 100%),
+    radial-gradient(1px 1px at 40% 60%,rgba(201,168,76,.12) 0%,transparent 100%),
+    radial-gradient(1px 1px at 70% 30%,rgba(232,168,124,.10) 0%,transparent 100%),
+    radial-gradient(1px 1px at 85% 75%,rgba(247,244,239,.10) 0%,transparent 100%),
+    radial-gradient(1px 1px at 25% 85%,rgba(168,184,200,.12) 0%,transparent 100%);
+  pointer-events:none;z-index:0;
+}
+section,nav,footer{position:relative;z-index:1;}
+
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 48px;
+  background:rgba(13,27,42,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  z-index:100;
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:600;
+  color:var(--white);letter-spacing:6px;text-decoration:none;
+}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{
+  font-size:11px;color:var(--muted);
+  text-decoration:none;letter-spacing:2px;transition:color .3s;
+}
+.nav-links a:hover{color:var(--amber);}
+
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;padding:120px 48px 80px;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(64px,12vw,130px);font-weight:600;
+  color:var(--white);letter-spacing:18px;line-height:1;margin-bottom:24px;
+}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(16px,2.5vw,24px);color:var(--gold);
+  letter-spacing:3px;margin-bottom:18px;
+}
+.hero-desc{
+  font-family:'Noto Serif TC',serif;font-size:13px;
+  color:var(--muted);letter-spacing:2px;margin-bottom:52px;
+}
+.hero-cta{
+  display:inline-block;
+  border:1px solid rgba(201,168,76,.4);
+  color:var(--gold);font-family:'Noto Serif TC',serif;
+  font-size:12px;letter-spacing:3px;
+  padding:13px 34px;text-decoration:none;transition:all .3s;
+}
+.hero-cta:hover{background:rgba(201,168,76,.08);border-color:var(--gold);}
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  font-size:10px;color:var(--muted);letter-spacing:3px;
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+#theory{
+  padding:80px 48px;background:var(--bg2);
+  display:grid;grid-template-columns:1fr 1px 1fr;
+  gap:0 40px;align-items:center;
+}
+.theory-divider{background:rgba(255,255,255,.12);height:80px;align-self:center;}
+.quote-block{padding:0 16px;}
+.quote-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:15px;color:var(--fog);line-height:2;margin-bottom:12px;
+}
+.quote-source{font-size:10px;color:var(--muted);letter-spacing:2px;}
+
+#doors{padding:100px 48px;}
+.section-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:10px;letter-spacing:5px;color:var(--muted);
+  margin-bottom:10px;text-transform:uppercase;
+}
+.section-title{
+  font-family:'Noto Serif TC',serif;font-weight:700;
+  font-size:clamp(20px,2.5vw,28px);color:var(--white);margin-bottom:56px;
+}
+.doors-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:2px;
+}
+.door-card{
+  background:var(--bg2);padding:36px 30px;
+  transition:transform .3s,background .3s;
+  cursor:default;border-top:3px solid transparent;
+}
+.door-card:hover{transform:translateY(-4px);background:#1f3058;}
+.door-letter{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;font-weight:600;line-height:1;margin-bottom:8px;
+}
+.door-en{font-family:'Cormorant Garamond',serif;font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:10px;}
+.door-zh{font-family:'Noto Serif TC',serif;font-weight:700;font-size:17px;color:var(--white);margin-bottom:8px;}
+.door-desc{font-size:12px;color:var(--fog);line-height:1.9;}
+.door-e{border-top-color:var(--e);} .door-e .door-letter{color:var(--e);}
+.door-m{border-top-color:var(--m);} .door-m .door-letter{color:var(--m);}
+.door-p{border-top-color:var(--p);} .door-p .door-letter{color:var(--p);}
+.door-a{border-top-color:var(--a);} .door-a .door-letter{color:var(--a);}
+.door-t{border-top-color:var(--t);} .door-t .door-letter{color:var(--t);}
+.door-h{border-top-color:var(--h);} .door-h .door-letter{color:var(--h);}
+
+.journey{
+  display:flex;align-items:center;
+  gap:0;margin-top:48px;flex-wrap:wrap;
+}
+.journey-step{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.journey-letter{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;}
+.journey-word{font-size:10px;color:var(--muted);letter-spacing:1px;}
+.journey-arrow{color:rgba(255,255,255,.2);font-size:14px;padding:0 10px;margin-bottom:14px;}
+
+#interaction{padding:100px 48px;background:var(--bg2);}
+.interaction-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;}
+.mechanism-card{background:var(--bg);padding:40px 34px;border-left:3px solid var(--amber);}
+.mechanism-card.secondary{border-left-color:var(--muted);}
+.mech-icon{font-size:9px;color:var(--amber);letter-spacing:3px;margin-bottom:14px;}
+.mechanism-card.secondary .mech-icon{color:var(--muted);}
+.mech-en{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:24px;color:var(--amber);margin-bottom:6px;
+}
+.mechanism-card.secondary .mech-en{color:var(--fog);font-size:19px;}
+.mech-zh{font-family:'Noto Serif TC',serif;font-weight:700;font-size:17px;color:var(--white);margin-bottom:18px;}
+.mech-desc{font-size:12px;line-height:2.1;color:var(--fog);}
+.mech-highlight{
+  display:block;margin-top:18px;
+  font-family:'Noto Serif TC',serif;font-size:12px;
+  color:var(--gold);letter-spacing:1px;
+}
+.no-list{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:8px;}
+.no-list li{font-size:11px;color:var(--a);letter-spacing:1px;}
+.no-list li::before{content:'— ';color:rgba(255,255,255,.2);}
+
+#universal{padding:100px 48px;}
+.universal-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:48px;
+}
+.ud-card{background:var(--bg2);padding:28px 22px;border-radius:4px;border-top:3px solid;}
+.ud-card:nth-child(1){border-top-color:var(--e);}
+.ud-card:nth-child(2){border-top-color:var(--t);}
+.ud-card:nth-child(3){border-top-color:var(--p);}
+.ud-icon{font-size:18px;margin-bottom:10px;}
+.ud-title{font-family:'Noto Serif TC',serif;font-weight:700;font-size:13px;color:var(--white);margin-bottom:8px;}
+.ud-users{font-size:10px;color:var(--muted);line-height:2;}
+.curb-cut{
+  margin-top:40px;text-align:center;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:14px;color:var(--muted);
+}
+
+#holocene{
+  padding:120px 48px;text-align:center;
+  position:relative;overflow:hidden;
+}
+#holocene::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(242,232,217,.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.holocene-en{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(44px,7vw,76px);color:var(--dawn);
+  letter-spacing:4px;margin-bottom:8px;
+}
+.holocene-zh{
+  font-family:'Noto Serif TC',serif;
+  font-size:15px;color:var(--muted);letter-spacing:6px;margin-bottom:36px;
+}
+.holocene-line{width:60px;height:1px;background:var(--gold);margin:0 auto 36px;}
+.holocene-quote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(15px,2vw,20px);color:var(--amber);line-height:2.2;
+}
+
+footer{
+  padding:28px 48px;
+  border-top:1px solid rgba(255,255,255,.06);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10px;color:var(--muted);letter-spacing:2px;
+}
+
+@media(max-width:768px){
+  nav{padding:16px 24px;}
+  .nav-links{display:none;}
+  #theory{grid-template-columns:1fr;gap:32px;}
+  .theory-divider{display:none;}
+  .interaction-grid{grid-template-columns:1fr;}
+  .universal-grid{grid-template-columns:1fr;}
+  #hero,#doors,#interaction,#universal,#holocene{padding-left:24px;padding-right:24px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">EMPATH</a>
+  <ul class="nav-links">
+    <li><a href="#theory">理念</a></li>
+    <li><a href="#doors">六扇門</a></li>
+    <li><a href="#interaction">互動</a></li>
+    <li><a href="#universal">通用設計</a></li>
+    <li><a href="#holocene">願景</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <h1 class="hero-title">EMPATH</h1>
+  <p class="hero-subtitle">Every Moment As Truth Heals</p>
+  <p class="hero-desc">數位時代的情緒安放平台　以文學敘事對抗視覺霸權的設計實踐</p>
+  <a href="#doors" class="hero-cta">進入六扇門</a>
+  <span class="scroll-hint">↓ &nbsp; SCROLL</span>
+</section>
+
+<section id="theory">
+  <div class="quote-block">
+    <p class="quote-text">
+      ❝ 廣告以「迷人（Glamour）」製造幻覺，<br>
+      讓人相信擁有某種形象就能被渴望。❞
+    </p>
+    <p class="quote-source">— JOHN BERGER《觀看的方式》</p>
+  </div>
+  <div class="theory-divider"></div>
+  <div class="quote-block">
+    <p class="quote-text">
+      ❝ 所看的從來不是所說的——<br>
+      影像以各種方式不斷處決文字。❞
+    </p>
+    <p class="quote-source">— 楊凱麟，論馬格利特</p>
+  </div>
+</section>
+
+<section id="doors">
+  <p class="section-label">The Six Doors</p>
+  <h2 class="section-title">E — M — P — A — T — H　六扇情感大門</h2>
+  <div class="doors-grid">
+    <div class="door-card door-e">
+      <div class="door-letter">E</div>
+      <div class="door-en">Emptiness / Exit</div>
+      <div class="door-zh">情緒出口</div>
+      <div class="door-desc">說出那些說不出口的話。<br>情緒在此轉化為永恆的文字。</div>
+    </div>
+    <div class="door-card door-m">
+      <div class="door-letter">M</div>
+      <div class="door-en">Missing / Memory</div>
+      <div class="door-zh">思念映射</div>
+      <div class="door-desc">每段懷念都是一顆微光。<br>星光圖書館，安放你的遺憾。</div>
+    </div>
+    <div class="door-card door-p">
+      <div class="door-letter">P</div>
+      <div class="door-en">Piece / Pain</div>
+      <div class="door-zh">碎片修補</div>
+      <div class="door-desc">讓破碎成為生命的紋理。<br>金繼——裂縫是光進來的地方。</div>
+    </div>
+    <div class="door-card door-a">
+      <div class="door-letter">A</div>
+      <div class="door-en">Asylum / Ache</div>
+      <div class="door-zh">神聖避難所</div>
+      <div class="door-desc">痛苦在此，隨時間消散。<br>沙畫模式，24小時後化為星塵。</div>
+    </div>
+    <div class="door-card door-t">
+      <div class="door-letter">T</div>
+      <div class="door-en">Temperature / Truth</div>
+      <div class="door-zh">能量共振</div>
+      <div class="door-desc">照亮他人，也被人照亮。<br>匿名的溫暖，真實的交會。</div>
+    </div>
+    <div class="door-card door-h">
+      <div class="door-letter">H</div>
+      <div class="door-en">Home / Heal</div>
+      <div class="door-zh">靈魂歸宿</div>
+      <div class="door-desc">回家，回到不需偽裝的地方。<br>整合所有經歷，感受到安全。</div>
+    </div>
+  </div>
+  <div class="journey">
+    <div class="journey-step">
+      <span class="journey-letter" style="color:var(--e)">E</span>
+      <span class="journey-word" style="color:var(--e)">承認</span>
+    </div>
+    <span class="journey-arrow">→</span>
+    <div class="journey-step">
+      <span class="journey-letter" style="color:var(--m)">M</span>
+      <span class="journey-word" style="color:var(--m)">安放</span>
+    </div>
+    <span class="journey-arrow">→</span>
+    <div class="journey-step">
+      <span class="journey-letter" style="color:var(--p)">P</span>
+      <span class="journey-word" style="color:var(--p)">修補</span>
+    </div>
+    <span class="journey-arrow">→</span>
+    <div class="journey-step">
+      <span class="journey-letter" style="color:var(--a)">A</span>
+      <span class="journey-word" style="color:var(--a)">釋放</span>
+    </div>
+    <span class="journey-arrow">→</span>
+    <div class="journey-step">
+      <span class="journey-letter" style="color:var(--t)">T</span>
+      <span class="journey-word" style="color:var(--t)">交換</span>
+    </div>
+    <span class="journey-arrow">→</span>
+    <div class="journey-step">
+      <span class="journey-letter" style="color:var(--h)">H</span>
+      <span class="journey-word" style="color:var(--h)">回家</span>
+    </div>
+  </div>
+</section>
+
+<section id="interaction">
+  <p class="section-label">Interaction Design</p>
+  <h2 class="section-title">去競爭化的交流設計</h2>
+  <div class="interaction-grid">
+    <div class="mechanism-card">
+      <p class="mech-icon">✦ PRIMARY MECHANISM</p>
+      <p class="mech-en">Echo Pulse</p>
+      <p class="mech-zh">共鳴之震</p>
+      <p class="mech-desc">
+        取代按讚的物理連結。<br>
+        當有人感應到你的情緒，<br>
+        你的手機收到一次<br>
+        如心跳般的微震動。
+      </p>
+      <span class="mech-highlight">不顯示數字。情感不被量化。</span>
+    </div>
+    <div class="mechanism-card secondary">
+      <p class="mech-icon">✦ SECONDARY MECHANISM</p>
+      <p class="mech-en">Floating Lanterns</p>
+      <p class="mech-zh">漂浮螢火</p>
+      <p class="mech-desc">
+        內容不排名。<br>
+        溫暖讓光點更亮、停留更久。<br><br>
+        每一段話都有機會被看見，<br>
+        不論何時寫下。
+      </p>
+      <ul class="no-list">
+        <li>沒有按讚</li>
+        <li>沒有流量排名</li>
+        <li>沒有演算法焦慮</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="universal">
+  <p class="section-label">Universal Design</p>
+  <h2 class="section-title">人人皆可進入的避難所</h2>
+  <div class="universal-grid">
+    <div class="ud-card">
+      <div class="ud-icon">👁</div>
+      <div class="ud-title">語音導航</div>
+      <div class="ud-users">
+        視障 · 肢體障礙<br>閱讀障礙
+      </div>
+    </div>
+    <div class="ud-card">
+      <div class="ud-icon">👋</div>
+      <div class="ud-title">觸覺震動</div>
+      <div class="ud-users">
+        聽障 · 自閉症<br>感官處理障礙
+      </div>
+    </div>
+    <div class="ud-card">
+      <div class="ud-icon">🧠</div>
+      <div class="ud-title">極簡介面</div>
+      <div class="ud-users">
+        認知障礙 · ADHD<br>高敏感
