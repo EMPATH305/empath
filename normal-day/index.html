@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NORMAL DAY.exe — A perfectly normal day.</title>
+<style>
+:root{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#233143;background:#dce8e7}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#d1dfdb,#f1e9d9)}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #d07852;outline-offset:3px}.shell{max-width:940px;margin:38px auto;padding:0 20px}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;font-size:12px;letter-spacing:1px;margin-bottom:15px}.live{display:inline-block;width:9px;height:9px;background:#65ae7c;border-radius:50%;margin-right:7px}.app{border:3px solid #263e4c;box-shadow:12px 12px 0 #263e4c;background:#f7f3e7}.toolbar{background:#263e4c;color:#e5f6eb;padding:13px 18px;display:flex;justify-content:space-between;gap:12px;font-size:12px}.lights{color:#f3c77d}.main{padding:30px;min-height:450px}.eyebrow{font-size:11px;color:#63747b;letter-spacing:2px}h1{font-size:clamp(31px,5vw,56px);line-height:1.1;letter-spacing:-2px;margin:12px 0 15px}h2{font-size:28px;margin:8px 0 18px}.lead{font-size:17px;line-height:1.65;max-width:640px}.note{font-size:13px;color:#56636a;line-height:1.7}.btn{border:2px solid #263e4c;color:#263e4c;background:transparent;padding:13px 16px;text-align:left;transition:.14s;min-height:48px}.btn:hover{background:#e0eabf;transform:translateY(-2px)}.primary{background:#263e4c;color:white}.primary:hover{background:#3d6976}.choices{display:grid;gap:10px;margin:24px 0;max-width:680px}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:20px}.world{background:#8ac0c3;border:3px solid #263e4c;position:relative;min-height:280px;overflow:hidden;display:grid;place-items:center}.world:before{content:"";position:absolute;bottom:0;left:0;right:0;height:72px;background:repeating-linear-gradient(90deg,#637e79 0 40px,#57746f 40px 80px);border-top:9px solid #d7d5ac}.world:after{content:"";position:absolute;top:20px;right:25px;width:52px;height:52px;border-radius:50%;background:#f4d899;box-shadow:0 0 0 12px #f4d89940}.building{position:absolute;bottom:72px;left:20px;width:50%;height:57%;background:#e9ad94;border:4px solid #263e4c;box-shadow:8px -9px 0 #d7957d}.building:after{content:"";position:absolute;inset:20px 20px 30px;background:repeating-linear-gradient(90deg,#4a8f9b 0 24px,#eed8b5 24px 38px);opacity:.8}.figure{font-size:88px;z-index:2;filter:drop-shadow(5px 6px 0 #35525b)}.speech{position:absolute;z-index:3;right:8px;top:70px;padding:10px;background:white;border:2px solid #263e4c;max-width:160px;font-size:11px}.objects{display:grid;gap:9px}.object{display:flex;justify-content:space-between;align-items:center;border:2px solid #c2cac4;background:#fffdf7;padding:12px 13px;text-align:left}.object:hover{border-color:#263e4c}.object.seen{background:#e2edda}.feedback{background:#e9ebd8;border-left:4px solid #638b81;padding:15px;margin-top:15px;min-height:74px;line-height:1.55;font-size:14px}.status{display:flex;justify-content:space-between;border-top:1px dashed #9bada7;margin-top:28px;padding-top:16px;font-size:12px;color:#607079;gap:10px}.warning{color:#c45942}.glitch{animation:shake .13s infinite alternate}@keyframes shake{from{transform:translateX(-1px)}to{transform:translateX(2px)}}.ending{border:2px dashed #263e4c;padding:22px;background:#ebeddf}.foot{font-size:12px;line-height:1.6;margin:18px 0;color:#56636a}.hide{display:none}@media(max-width:650px){.shell{margin:15px auto}.main{padding:20px}.layout{grid-template-columns:1fr}.top{font-size:10px}.toolbar{font-size:10px}.world{min-height:230px}.status{flex-direction:column}.app{box-shadow:5px 5px 0 #263e4c}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><span>◉ MUNICIPAL HAPPINESS DEPARTMENT</span><span><span class="live"></span><span id="topStatus">ALL SYSTEMS NORMAL</span></span></header>
+<div class="app"><div class="toolbar"><span>● ● ● &nbsp; NORMAL DAY.exe</span><span id="toolbarInfo">MONDAY · 08:17</span></div><main id="main" class="main" aria-live="polite"></main></div>
+<p class="foot">An original classroom experiment inspired by the themes of <em>Free Guy</em> (2021). Not affiliated with the film. There is no wrong way to be normal. Probably.</p>
+</div>
+<script>
+(() => {
+const main=document.querySelector('#main'), status=document.querySelector('#topStatus'), info=document.querySelector('#toolbarInfo');
+const locations=[
+ {id:'cafe',title:'THE VERY NORMAL CAFÉ',emoji:'☕',line:'Welcome! Today is just like yesterday. How lovely.',objects:[
+  ['menu','Menu','All 47 drinks are named differently. Every price is $4.17.'],
+  ['clock','Clock','It says 8:17. You watch for a full minute. It still says 8:17.'],
+  ['customer','Customer','The same man spills the same coffee. Nobody looks surprised.']],
+  options:[['Order something unusual','deviate','The barista gives you the usual coffee. It is suspiciously pleased.'],['Ask why everyone repeats themselves','question','The barista stops blinking. Everyone else starts blinking in sync.'],['Order the usual','obey','A receipt prints: CUSTOMER SATISFACTION, ATTEMPT #834.']]},
+ {id:'office',title:'OFFICE OF PRODUCTIVE EXISTENCE',emoji:'🗂️',line:'Please submit proof that you existed today, in triplicate.',objects:[
+  ['printer','Printer','It prints paper that reads: THIS PAPER IS NOT EVIDENCE OF PAPER.'],
+  ['colleague','Colleague','Your colleague has been promoted to Employee of the Same Month for 16 years.'],
+  ['calendar','Calendar','Every page is Monday. Even the pages labelled Saturday.']],
+  options:[['Submit a blank form','deviate','APPROVED. The manager applauds a sheet of invisible paper.'],['Ask what the office produces','question','The manager whispers: more offices. Then denies speaking.'],['Stamp the approved form','obey','You receive a certificate of adequate existence.']]},
+ {id:'park',title:'THE MUNICIPAL PARK',emoji:'🌳',line:'A beautiful place for mandatory relaxation.',objects:[
+  ['sign','Sign','DO NOT QUEUE. A long queue has formed below it.'],
+  ['bird','Pigeon','The pigeon politely asks you to accept its cookie policy.'],
+  ['bench','Bench','This bench has been reserved for the concept of sitting.']],
+  options:[['Walk around the queue','deviate','You arrive at the front of the queue. It is also the back.'],['Ask the pigeon who programmed it','question','It says: Coo. Then quietly: We are not supposed to know.'],['Join the queue','obey','Congratulations. You are now waiting to be allowed to wait.']]},
+ {id:'bank',title:'THE CIVIC BANK',emoji:'🏦',line:'Attention customers: the scheduled robbery is beginning promptly.',objects:[
+  ['poster','Poster','TODAY’S ROBBERY: 09:00. TOMORROW’S ROBBERY: 09:00.'],
+  ['teller','Bank teller','The teller calmly offers the robber a loyalty card.'],
+  ['camera','Security camera','The camera turns away whenever you look at it.']],
+  options:[['Interrupt the schedule','deviate','The robber says: Sorry, this interaction is not in my script.'],['Ask why nobody is afraid','question','The teller replies: We have always done this. Then the room goes silent.'],['Take a numbered ticket','obey','Your ticket says: 000. It has always said 000.']]}
+];
+const state={scene:-1,seen:new Set(),choices:[],discovery:0,question:0,conform:0,last:'',ended:false};
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function button(label,action,primary=false){return '<button class="btn '+(primary?'primary':'')+'" data-action="'+escapeHtml(action)+'">'+escapeHtml(label)+'</button>'}
+function render(){
+ let h='';
+ status.textContent=state.discovery>=6?'STATUS: PERFECTLY FINE':state.discovery>=3?'STATUS: NORMAL ENOUGH':'ALL SYSTEMS NORMAL';
+ info.textContent='MONDAY · '+(state.discovery>=7?'08:18':'08:17');
+ if(state.scene===-1){
+ h='<div class="eyebrow">WELCOME, CITIZEN #001</div><h1>A perfectly<br>normal day.</h1><p class="lead">Wake up. Get coffee. Go to work. Enjoy the municipal park. Visit the bank. Everything is in its proper place.</p><p class="note">Your objective: complete your daily routine. Curiosity is welcome, unless it is inconvenient.</p><div class="choices">'+button('BEGIN MONDAY →','next',true)+'</div>';
+ } else if(state.ended){
+ const rebellion=state.discovery>=6||state.question>=3;
+ const compliance=state.conform>=3&&state.question===0&&state.discovery<=3;
+ const title=compliance?'A PERFECTLY NORMAL DAY':rebellion?'THE UNWRITTEN CHOICE':'SYSTEM ERROR: NORMALITY RESTORED';
+ const detail=compliance?'The morning begins again. You remember nothing. The coffee remembers you.':rebellion?'The screen offers two buttons: OBEY and RESTART. You find a third button that nobody wrote. It says: ASK SOMEONE ELSE. For the first time, another citizen answers in their own words.':'The city flickers. Everything freezes at 99%. A voice says: Nothing happened. Nobody believes it.';
+ h='<div class="eyebrow">MUNICIPAL REPORT · COMPLETED</div><h1 class="'+(rebellion?'glitch':'')+'">'+title+'</h1><section class="ending"><p class="lead">'+detail+'</p><p class="note">Things noticed: '+state.discovery+' · Uncomfortable questions: '+state.question+' · Routine followed: '+state.conform+'</p></section><h2>Was that your choice?</h2><p class="lead">If a character is only allowed to choose from a menu, what would freedom look like?</p><div class="choices">'+button('LIVE ANOTHER NORMAL DAY','restart',true)+'</div>';
+ } else {
+ const loc=locations[state.scene],visited=loc.objects.filter(o=>state.seen.has(loc.id+o[0])).length;
+ h='<div class="eyebrow">DAY 001 · STOP '+(state.scene+1)+' / '+locations.length+'</div><h2>'+loc.title+'</h2><p class="note">'+escapeHtml(loc.line)+'</p><div class="layout"><div class="world" aria-label="Illustrated scene"><div class="building"></div><span class="figure" aria-hidden="true">'+loc.emoji+'</span><div class="speech">'+(state.discovery>=6?'Everything is absolutely nor—':'Everything is fine.')+'</div></div><div><div class="eyebrow">LOOK AROUND · '+visited+'/3</div><div class="objects">'+loc.objects.map(o=>'<button class="object '+(state.seen.has(loc.id+o[0])?'seen':'')+'" data-action="inspect" data-object="'+o[0]+'"><span>'+escapeHtml(o[1])+'</span><span>'+(state.seen.has(loc.id+o[0])?'✓':'＋')+'</span></button>').join('')+'</div><div class="feedback" id="feedback">'+escapeHtml(state.last||'Nothing seems out of the ordinary. You may inspect objects before continuing.')+'</div></div></div><div class="eyebrow" style="margin-top:22px">WHAT WOULD YOU LIKE TO DO?</div><div class="choices">'+loc.options.map((o,i)=>button(o[0],'option:'+i,i===2)).join('')+'</div>';
+ }
+ h+='<div class="status"><span>◉ HAPPINESS METER: '+(state.discovery>=5?'VERY NORMAL':'NORMAL')+'</span><span>NOTICE: '+(state.discovery>=5?'YOU SAW NOTHING':'ALL IS WELL')+'</span></div>';
+ main.innerHTML=h;
+}
+function inspect(id){let loc=locations[state.scene],o=loc.objects.find(x=>x[0]===id);if(!o)return;const key=loc.id+id;if(!state.seen.has(key)){state.seen.add(key);state.discovery++}state.last=o[2];render()}
+function choose(i){const o=locations[state.scene].options[i];if(!o)return;state.choices.push(o[1]);if(o[1]==='question'){state.question++;state.discovery+=2}else if(o[1]==='deviate'){state.discovery++}else{state.conform++}state.last=o[2];state.scene++;if(state.scene>=locations.length)state.ended=true;render();if(!state.ended){const feedback=document.querySelector('#feedback');if(feedback)feedback.textContent='Something from the last stop follows you: '+o[2]}}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const a=b.dataset.action;if(a==='restart'){Object.assign(state,{scene:-1,seen:new Set(),choices:[],discovery:0,question:0,conform:0,last:'',ended:false});render()}else if(a==='next'){state.scene=0;render()}else if(a==='inspect')inspect(b.dataset.object);else if(a.startsWith('option:'))choose(Number(a.split(':')[1]));});
+render();
+})();
+</script>
+</body></html>
